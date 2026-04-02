@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CropMan — UI/UX Wireframes v0.1</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --soil:      #2D1B0E;
+    --earth:     #5C3D1E;
+    --clay:      #8B5E3C;
+    --straw:     #C4A35A;
+    --leaf:      #3D6B2C;
+    --shoot:     #5A9E3D;
+    --sky:       #E8F4E8;
+    --cream:     #FAF7F0;
+    --alert:     #C0392B;
+    --warn:      #E67E22;
+    --ok:        #27AE60;
+    --info:      #2980B9;
+    --white:     #FFFFFF;
+    --muted:     #8A8070;
+    --border:    #D4C9B0;
+    --card:      #FFFFFF;
+    --shadow:    0 2px 12px rgba(45,27,14,0.10);
+    --shadow-lg: 0 8px 32px rgba(45,27,14,0.16);
+    --r:         12px;
+    --r-sm:      8px;
+    --font-ui:   'DM Sans', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-ui);
+    background: #E8E2D6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px 40px;
+  }
+
+  /* ── TITLE BAR ── */
+  .title-bar {
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .title-bar h1 {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    color: var(--soil);
+    letter-spacing: 0.04em;
+  }
+  .title-bar p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ── SCREEN NAV ── */
+  .screen-nav {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    justify-content: center;
+  }
+  .nav-btn {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    border: 1.5px solid var(--clay);
+    background: var(--cream);
+    color: var(--earth);
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover  { background: var(--straw); border-color: var(--straw); color: var(--soil); }
+  .nav-btn.active { background: var(--soil); border-color: var(--soil); color: var(--cream); }
+
+  /* ── PHONE FRAME ── */
+  .phone-frame {
+    width: 100%;
+    max-width: 390px;
+    background: var(--cream);
+    border-radius: 28px;
+    box-shadow: var(--shadow-lg), 0 0 0 6px var(--soil);
+    overflow: hidden;
+    min-height: 760px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── STATUS BAR ── */
+  .status-bar {
+    background: var(--soil);
+    padding: 10px 20px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .status-bar .time {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--cream);
+    font-weight: 700;
+  }
+  .status-icons { font-size: 11px; color: var(--straw); }
+
+  /* ── APP HEADER ── */
+  .app-header {
+    background: var(--soil);
+    padding: 10px 20px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .app-header .logo {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--straw);
+    letter-spacing: 0.08em;
+  }
+  .app-header .screen-title {
+    font-size: 13px;
+    color: var(--cream);
+    font-weight: 500;
+  }
+  .app-header .persona-tag {
+    font-size: 10px;
+    background: var(--earth);
+    color: var(--straw);
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-family: var(--font-mono);
+  }
+
+  /* ── SCREEN CONTENT ── */
+  .screen { display: none; flex-direction: column; flex: 1; overflow-y: auto; }
+  .screen.active { display: flex; }
+
+  /* ── CONTENT AREA ── */
+  .content { padding: 16px; flex: 1; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--soil);
+    font-family: var(--font-mono);
+  }
+
+  /* ── BADGES ── */
+  .badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-family: var(--font-mono);
+  }
+  .badge-alert  { background: #FDECEA; color: var(--alert); }
+  .badge-warn   { background: #FEF3E7; color: var(--warn); }
+  .badge-ok     { background: #E8F8EE; color: var(--ok); }
+  .badge-info   { background: #E8F4FD; color: var(--info); }
+  .badge-muted  { background: #F0EDE8; color: var(--muted); }
+  .badge-soil   { background: var(--soil); color: var(--straw); }
+
+  /* ── STAT ROW ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stat-box {
+    background: var(--card);
+    border-radius: var(--r-sm);
+    padding: 12px 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-value {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--soil);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  /* ── LIST ITEMS ── */
+  .list-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+  }
+  .list-item:last-child { border-bottom: none; }
+  .list-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-alert { background: var(--alert); }
+  .dot-warn  { background: var(--warn); }
+  .dot-ok    { background: var(--ok); }
+  .dot-info  { background: var(--info); }
+  .dot-muted { background: var(--muted); }
+
+  .list-main { flex: 1; }
+  .list-title { font-size: 13px; font-weight: 500; color: var(--soil); }
+  .list-sub   { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .list-right { text-align: right; flex-shrink: 0; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-track {
+    height: 6px;
+    background: var(--sky);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--shoot);
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    margin-top: 4px;
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 20px;
+    border-radius: var(--r-sm);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .btn-primary   { background: var(--soil); color: var(--cream); }
+  .btn-secondary { background: var(--sky);  color: var(--leaf);  border: 1.5px solid var(--shoot); }
+  .btn-warn      { background: var(--warn); color: white; }
+  .btn-alert     { background: var(--alert); color: white; }
+  .btn-xl {
+    padding: 20px;
+    font-size: 16px;
+    border-radius: var(--r);
+    flex-direction: column;
+    gap: 8px;
+    height: 100px;
+  }
+  .btn-xl .icon { font-size: 28px; }
+
+  /* ── BIG BUTTON GRID (BoomBoom) ── */
+  .big-btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  /* ── INPUT ── */
+  .field-group { margin-bottom: 14px; }
+  .field-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--earth);
+    margin-bottom: 5px;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .field-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-sm);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    color: var(--soil);
+    background: var(--cream);
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .field-input:focus { outline: none; border-color: var(--shoot); }
+
+  /* ── GRADE SELECTOR ── */
+  .grade-row {
+    display: flex;
+    gap: 8px;
+  }
+  .grade-btn {
+    flex: 1;
+    padding: 12px 4px;
+    border-radius: var(--r-sm);
+    border: 2px solid var(--border);
+    background: var(--cream);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .grade-btn .grade-num {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .grade-btn .grade-lbl { font-size: 9px; color: var(--muted); }
+  .grade-btn.g1 { border-color: #27AE60; background: #E8F8EE; }
+  .grade-btn.g1 .grade-num { color: #27AE60; }
+  .grade-btn.g2 { border-color: #5DA838; }
+  .grade-btn.g3 { border-color: #E67E22; }
+  .grade-btn.g4 { border-color: #D35400; }
+  .grade-btn.g5 { border-color: #C0392B; }
+
+  /* ── WATER GAUGE ── */
+  .gauge-row {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    margin-bottom: 12px;
+  }
+  .gauge-box {
+    flex: 1;
+    background: var(--card);
+    border-radius: var(--r-sm);
+    box-shadow: var(--shadow);
+    padding: 12px;
+    text-align: center;
+  }
+  .gauge-value {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .gauge-unit  { font-size: 10px; color: var(--muted); }
+  .gauge-label { font-size: 11px; color: var(--earth); margin-top: 4px; font-weight: 500; }
+
+  /* ── JOB CARD ── */
+  .job-card {
+    background: var(--card);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--muted);
+  }
+  .job-card.urgent { border-left-color: var(--alert); }
+  .job-card.high   { border-left-color: var(--warn); }
+  .job-card.normal { border-left-color: var(--shoot); }
+  .job-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .job-code { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+  .job-desc { font-size: 13px; font-weight: 600; color: var(--soil); margin: 4px 0 2px; }
+  .job-meta { font-size: 11px; color: var(--muted); }
+  .job-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .assign-btn {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1.5px solid var(--soil);
+    background: var(--soil);
+    color: var(--cream);
+    cursor: pointer;
+    font-family: var(--font-mono);
+  }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-nav {
+    background: var(--soil);
+    display: flex;
+    border-top: 2px solid var(--earth);
+  }
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 4px 12px;
+    cursor: pointer;
+    font-size: 9px;
+    color: var(--clay);
+    font-family: var(--font-mono);
+    gap: 3px;
+    transition: color 0.15s;
+  }
+  .nav-item .nav-icon { font-size: 18px; }
+  .nav-item.active { color: var(--straw); }
+
+  /* ── ANNOTATION ── */
+  .annotation {
+    background: #FFFDE7;
+    border-left: 3px solid var(--straw);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    padding: 10px 12px;
+    margin: 8px 0 12px;
+    font-size: 11px;
+    color: var(--earth);
+    font-style: italic;
+  }
+
+  /* ── SALES NOEMI ── */
+  .noemi-amount {
+    font-family: var(--font-mono);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--soil);
+    text-align: center;
+    letter-spacing: -0.02em;
+    padding: 20px 0 8px;
+  }
+  .noemi-label {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  /* ── SCROLLABLE CONTENT ── */
+  .scroll-content { overflow-y: auto; flex: 1; }
+
+  /* ── ALERT BANNER ── */
+  .alert-banner {
+    background: #FDECEA;
+    border: 1px solid #F5C6C3;
+    border-radius: var(--r-sm);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .alert-banner .icon { font-size: 18px; }
+  .alert-banner .msg { font-size: 12px; color: var(--alert); font-weight: 500; flex: 1; }
+
+  /* ── WATER DEFICIT VISUAL ── */
+  .deficit-ring-wrap { text-align: center; padding: 10px 0 16px; }
+  .deficit-ring-wrap svg { overflow: visible; }
+
+  /* DESKTOP ── */
+  @media (min-width: 700px) {
+    body { padding: 32px 24px 60px; }
+    .phone-frame { max-width: 420px; }
+    .title-bar h1 { font-size: 22px; }
+    .screen-nav { max-width: 700px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="title-bar">
+  <h1>🌿 CROPMAN</h1>
+  <p>UI/UX Wireframes v0.1 · Mobile-first 375px · 6 screens</p>
+</div>
+
+<div class="screen-nav">
+  <button class="nav-btn active" onclick="show('dashboard')">① Dashboard</button>
+  <button class="nav-btn" onclick="show('jobqueue')">② Job Queue</button>
+  <button class="nav-btn" onclick="show('harvest')">③ Harvest</button>
+  <button class="nav-btn" onclick="show('sales')">④ Sales</button>
+  <button class="nav-btn" onclick="show('cropplan')">⑤ Crop Plan</button>
+  <button class="nav-btn" onclick="show('water')">⑥ Water</button>
+</div>
+
+<div class="phone-frame">
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span class="time">09:42</span>
+    <span class="status-icons">▲ ● ■■■■</span>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN 1 — OPERATIONAL DASHBOARD (Terry)
+  ════════════════════════════════════════════ -->
+  <div id="screen-dashboard" class="screen active">
+    <div class="app-header">
+      <span class="logo">CROPMAN</span>
+      <span class="screen-title">Dashboard</span>
+      <span class="persona-tag">Terry · Admin</span>
+    </div>
+    <div class="content scroll-content">
+
+      <div class="annotation">Persona: Terry — full visibility, action-oriented. Default landing screen (R07.02.02).</div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-value" style="color:var(--shoot)">7</div>
+          <div class="stat-label">Active Plans</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:var(--alert)">3</div>
+          <div class="stat-label">Overdue Jobs</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" style="color:var(--warn)">2</div>
+          <div class="stat-label">Alerts</div>
+        </div>
+      </div>
+
+      <div class="alert-banner">
+        <span class="icon">⚠️</span>
+        <span class="msg">PHI conflict: Mancozeb applied B.F1.3 — harvest in 4 days</span>
+      </div>
+      <div class="alert-banner" style="background:#FEF3E7;border-color:#FAD7A0">
+        <span class="icon">💧</span>
+        <span class="msg" style="color:var(--warn)">Irrigation deficit 28mm — B.F2.1 Papaya</span>
+      </div>
+
+      <p class="section-label">Overdue Activities</p>
+      <div class="card" style="padding:10px 14px">
+        <div class="list-item">
+          <div class="list-dot dot-alert"></div>
+          <div class="list-main">
+            <div class="list-title">Fertilise — String Beans</div>
+            <div class="list-sub">B.F1.2 · Due 3 days ago</div>
+          </div>
+          <span class="badge badge-alert">3d late</span>
+        </div>
+        <div class="list-item">
+          <div class="list-dot dot-alert"></div>
+          <div class="list-main">
+            <div class="list-title">Pest Monitor — Ampalaya</div>
+            <div class="list-sub">M.F1.4 · Due 1 day ago</div>
+          </div>
+          <span class="badge badge-alert">1d late</span>
+        </div>
+        <div class="list-item">
+          <div class="list-dot dot-warn"></div>
+          <div class="list-main">
+            <div class="list-title">Irrigate — Sweet Corn</div>
+            <div class="list-sub">B.F2.3 · Due today</div>
+          </div>
+          <span class="badge badge-warn">Today</span>
+        </div>
+      </div>
+
+      <p class="section-label">Active Crop Plans</p>
+      <div class="card" style="padding:10px 14px">
+        <div class="list-item">
+          <div class="list-dot dot-ok"></div>
+          <div class="list-main">
+            <div class="list-title">Lakatan Banana — B.F1</div>
+            <div class="list-sub">Growing · Day 87 of 120</div>
+            <div class="progress-track"><div class="progress-fill" style="width:73%"></div></div>
+          </div>
+          <span class="badge badge-ok">73%</span>
+        </div>
+        <div class="list-item">
+          <div class="list-dot dot-info"></div>
+          <div class="list-main">
+            <div class="list-title">Papaya Red Lady — B.F2</div>
+            <div class="list-sub">Vegetative · Day 34 of 180</div>
+            <div class="progress-track"><div class="progress-fill" style="width:19%;background:var(--info)"></div></div>
+          </div>
+          <span class="badge badge-info">19%</span>
+        </div>
+        <div class="list-item">
+          <div class="list-dot dot-warn"></div>
+          <div class="list-main">
+            <div class="list-title">Ampalaya — M.F1</div>
+            <div class="list-sub">Flowering · Day 52 of 75</div>
+            <div class="progress-track"><div class="progress-fill" style="width:69%;background:var(--warn)"></div></div>
+          </div>
+          <span class="badge badge-warn">69%</span>
+        </div>
+      </div>
+
+      <p class="section-label">Upcoming — Next 7 Days</p>
+      <div class="card" style="padding:10px 14px">
+        <div class="list-item">
+          <div class="list-dot dot-info"></div>
+          <div class="list-main"><div class="list-title">Harvest — String Beans</div><div class="list-sub">B.F1.2 · Thu 03 Apr</div></div>
+          <span class="badge badge-info">2d</span>
+        </div>
+        <div class="list-item">
+          <div class="list-dot dot-muted"></div>
+          <div class="list-main"><div class="list-title">Foliar Spray — Papaya</div><div class="list-sub">B.F2.1 · Fri 04 Apr</div></div>
+          <span class="badge badge-muted">3d</span>
+        </div>
+        <div class="list-item">
+          <div class="list-dot dot-muted"></div>
+          <div class="list-main"><div class="list-title">Soil Moisture Check</div><div class="list-sub">All Plots · Sat 05 Apr</div></div>
+          <span class="badge badge-muted">4d</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item active"><span class="nav-icon">⊞</span>Home</div>
+      <div class="nav-item"><span class="nav-icon">📋</span>Jobs</div>
+      <div class="nav-item"><span class="nav-icon">🌱</span>Plans</div>
+      <div class="nav-item"><span class="nav-icon">💧</span>Water</div>
+      <div class="nav-item"><span class="nav-icon">⚙</span>More</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN 2 — JOB QUEUE (Terry / Dispatcher)
+  ════════════════════════════════════════════ -->
+  <div id="screen-jobqueue" class="screen">
+    <div class="app-header">
+      <span class="logo">CROPMAN</span>
+      <span class="screen-title">Job Queue</span>
+      <span class="persona-tag">Terry · Dispatcher</span>
+    </div>
+    <div class="content scroll-content">
+
+      <div class="annotation">Dispatcher view — filterable, orderable (R13.02). Left border = priority. Assign with one tap.</div>
+
+      <!-- Filter row -->
+      <div style="display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;padding-bottom:4px">
+        <select class="field-input" style="padding:8px 10px;font-size:12px;min-width:110px">
+          <option>All Farms</option>
+          <option>Bagnan</option>
+          <option>Menzi</option>
+        </select>
+        <select class="field-input" style="padding:8px 10px;font-size:12px;min-width:100px">
+          <option>All Status</option>
+          <option>Generated</option>
+          <option>Assigned</option>
+        </select>
+        <select class="field-input" style="padding:8px 10px;font-size:12px;min-width:90px">
+          <option>Due date ↑</option>
+          <option>Priority ↓</option>
+        </select>
+      </div>
+
+      <p class="section-label">Unassigned · 3 Jobs</p>
+
+      <div class="job-card urgent">
+        <div class="job-top">
+          <div>
+            <div class="job-code">JOB-2026-00047 · B.F1.3</div>
+            <div class="job-desc">Irrigate — Papaya Red Lady</div>
+            <div class="job-meta">Required: Crop Sprayer · Due: Today</div>
+          </div>
+          <span class="badge badge-alert">URGENT</span>
+        </div>
+        <div class="job-footer">
+          <span class="job-meta">Vigour score: 2 — Stressed</span>
+          <button class="assign-btn">Assign →</button>
+        </div>
+      </div>
+
+      <div class="job-card high">
+        <div class="job-top">
+          <div>
+            <div class="job-code">JOB-2026-00044 · B.F1.2</div>
+            <div class="job-desc">Fertilise — String Beans</div>
+            <div class="job-meta">Required: Data Entry Op · 3 days overdue</div>
+          </div>
+          <span class="badge badge-warn">HIGH</span>
+        </div>
+        <div class="job-footer">
+          <span class="job-meta">Photo: Before + After required</span>
+          <button class="assign-btn">Assign →</button>
+        </div>
+      </div>
+
+      <div class="job-card normal">
+        <div class="job-top">
+          <div>
+            <div class="job-code">JOB-2026-00051 · M.F1.4</div>
+            <div class="job-desc">Pest Monitor — Ampalaya</div>
+            <div class="job-meta">Required: Data Entry Op · Due: Tomorrow</div>
+          </div>
+          <span class="badge badge-ok">NORMAL</span>
+        </div>
+        <div class="job-footer">
+          <span class="job-meta">BBTV risk — check aphid pressure</span>
+          <button class="assign-btn">Assign →</button>
+        </div>
+      </div>
+
+      <p class="section-label">In Progress · 2 Jobs</p>
+
+      <div class="job-card normal" style="opacity:0.75">
+        <div class="job-top">
+          <div>
+            <div class="job-code">JOB-2026-00039 · B.F2.1</div>
+            <div class="job-desc">Harvest — Okra</div>
+            <div class="job-meta">Assigned: BoomBoom · Started 08:15</div>
+          </div>
+          <span class="badge badge-info">IN PROG</span>
+        </div>
+        <div class="job-footer">
+          <span class="job-meta">1 photo submitted (Before)</span>
+          <button class="assign-btn" style="background:var(--info);border-color:var(--info)">View →</button>
+        </div>
+      </div>
+
+      <div class="job-card normal" style="opacity:0.75">
+        <div class="job-top">
+          <div>
+            <div class="job-code">JOB-2026-00041 · B.F3.2</div>
+            <div class="job-desc">Weed — Camote beds</div>
+            <div class="job-meta">Assigned: BoomBoom · Started 07:30</div>
+          </div>
+          <span class="badge badge-info">IN PROG</span>
+        </div>
+        <div class="job-footer">
+          <span class="job-meta">No photos yet</span>
+          <button class="assign-btn" style="background:var(--info);border-color:var(--info)">View →</button>
+        </div>
+      </div>
+
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item"><span class="nav-icon">⊞</span>Home</div>
+      <div class="nav-item active"><span class="nav-icon">📋</span>Jobs</div>
+      <div class="nav-item"><span class="nav-icon">🌱</span>Plans</div>
+      <div class="nav-item"><span class="nav-icon">💧</span>Water</div>
+      <div class="nav-item"><span class="nav-icon">⚙</span>More</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN 3 — HARVEST ENTRY (BoomBoom)
+  ════════════════════════════════════════════ -->
+  <div id="screen-harvest" class="screen">
+    <div class="app-header">
+      <span class="logo">CROPMAN</span>
+      <span class="screen-title">Harvest</span>
+      <span class="persona-tag">BoomBoom · Harvester</span>
+    </div>
+    <div class="content scroll-content">
+
+      <div class="annotation">Harvester role — literacy-appropriate UI (R11.02.02). Large targets, pictographs, minimal text. Single task at a time.</div>
+
+      <!-- Current job context -->
+      <div class="card" style="background:var(--soil);color:var(--cream);padding:14px 16px;margin-bottom:16px">
+        <div style="font-size:11px;opacity:0.7;font-family:var(--font-mono)">JOB-2026-00039</div>
+        <div style="font-size:18px;font-weight:700;margin:4px 0">🌿 Okra — Plot B.F2.1</div>
+        <div style="font-size:12px;opacity:0.8">Today · assigned by Terry</div>
+      </div>
+
+      <!-- Big action buttons -->
+      <p class="section-label">Step 1 — Take Photo</p>
+      <div class="big-btn-grid">
+        <button class="btn btn-primary btn-xl">
+          <span class="icon">📷</span>
+          <span>BEFORE</span>
+        </button>
+        <button class="btn btn-secondary btn-xl" style="border-color:var(--border)">
+          <span class="icon">📷</span>
+          <span>AFTER</span>
+        </button>
+      </div>
+
+      <p class="section-label">Step 2 — How Much?</p>
+      <div class="card">
+        <div class="field-group">
+          <div class="field-label">Weight (kg)</div>
+          <input type="number" class="field-input" placeholder="0.0" style="font-size:28px;font-family:var(--font-mono);text-align:center;padding:16px" inputmode="decimal">
+        </div>
+      </div>
+
+      <p class="section-label">Step 3 — Quality Grade</p>
+      <div class="card">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px">1 = Best &nbsp;·&nbsp; 5 = Poor</div>
+        <div class="grade-row">
+          <div class="grade-btn g1"><div class="grade-num">1</div><div class="grade-lbl">⭐⭐⭐</div></div>
+          <div class="grade-btn g2"><div class="grade-num">2</div><div class="grade-lbl">⭐⭐</div></div>
+          <div class="grade-btn g3"><div class="grade-num">3</div><div class="grade-lbl">⭐</div></div>
+          <div class="grade-btn g4"><div class="grade-num">4</div><div class="grade-lbl">👎</div></div>
+          <div class="grade-btn g5"><div class="grade-num">5</div><div class="grade-lbl">❌</div></div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="font-size:16px;padding:16px;margin-top:8px">
+        ✓ &nbsp; DONE — Submit
+      </button>
+
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item active"><span class="nav-icon">🌾</span>Harvest</div>
+      <div class="nav-item"><span class="nav-icon">📷</span>Photos</div>
+      <div class="nav-item"><span class="nav-icon">✓</span>Done</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN 4 — SALES ENTRY (Noemi)
+  ════════════════════════════════════════════ -->
+  <div id="screen-sales" class="screen">
+    <div class="app-header">
+      <span class="logo">CROPMAN</span>
+      <span class="screen-title">Record Sale</span>
+      <span class="persona-tag">Noemi · Sales</span>
+    </div>
+    <div class="content scroll-content">
+
+      <div class="annotation">Noemi — simple dropdowns, large inputs, running total visible at all times. Minimal typing (R08.01, UP02).</div>
+
+      <div class="field-group">
+        <div class="field-label">Crop</div>
+        <select class="field-input" style="font-size:16px;padding:14px">
+          <option>🌿 Okra</option>
+          <option>🍌 Lakatan Banana</option>
+          <option>🍈 Papaya</option>
+          <option>🥬 Alugbati</option>
+          <option>🌽 Sweet Corn</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Buyer</div>
+        <select class="field-input" style="font-size:16px;padding:14px">
+          <option>Mang Rolly — Mati Market</option>
+          <option>Aling Nena — Davao City</option>
+          <option>+ Add new buyer</option>
+        </select>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field-group">
+          <div class="field-label">Weight (kg)</div>
+          <input type="number" class="field-input" value="45" style="font-size:22px;font-family:var(--font-mono);text-align:center;padding:14px" inputmode="decimal">
+        </div>
+        <div class="field-group">
+          <div class="field-label">Price / kg (₱)</div>
+          <input type="number" class="field-input" value="38" style="font-size:22px;font-family:var(--font-mono);text-align:center;padding:14px" inputmode="decimal">
+        </div>
+      </div>
+
+      <!-- Running total -->
+      <div class="card" style="background:var(--soil);text-align:center;padding:20px">
+        <div style="font-size:11px;color:var(--straw);font-family:var(--font-mono);letter-spacing:0.1em">TOTAL</div>
+        <div class="noemi-amount" style="color:var(--straw)">₱ 1,710.00</div>
+        <div style="font-size:12px;color:var(--clay)">45 kg × ₱38.00</div>
+      </div>
+
+      <div class="field-group" style="margin-top:12px">
+        <div class="field-label">Date</div>
+        <input type="date" class="field-input" value="2026-04-01" style="font-size:15px;padding:13px">
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Notes (optional)</div>
+        <input type="text" class="field-input" placeholder="e.g. paid cash, receipt given" style="font-size:14px">
+      </div>
+
+      <button class="btn btn-primary" style="font-size:16px;padding:16px;margin-top:4px">
+        ₱ &nbsp; Record Sale
+      </button>
+
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item"><span class="nav-icon">⊞</span>Home</div>
+      <div class="nav-item active"><span class="nav-icon">₱</span>Sales</div>
+      <div class="nav-item"><span class="nav-icon">📊</span>Report</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN 5 — CROP PLAN CREATION (Terry)
+  ════════════════════════════════════════════ -->
+  <div id="screen-cropplan" class="screen">
+    <div class="app-header">
+      <span class="logo">CROPMAN</span>
+      <span class="screen-title">New Crop Plan</span>
+      <span class="persona-tag">Terry · Farm Owner</span>
+    </div>
+    <div class="content scroll-content">
+
+      <div class="annotation">Crop Plan creation (R03.01). Blueprint drives the schedule automatically. Conflict warning shown inline.</div>
+
+      <!-- Step indicator -->
+      <div style="display:flex;gap:0;margin-bottom:16px;border-radius:var(--r-sm);overflow:hidden;border:1.5px solid var(--border)">
+        <div style="flex:1;text-align:center;padding:9px 4px;background:var(--soil);color:var(--straw);font-size:11px;font-family:var(--font-mono)">① Blueprint</div>
+        <div style="flex:1;text-align:center;padding:9px 4px;background:var(--sky);color:var(--muted);font-size:11px;font-family:var(--font-mono)">② Plots</div>
+        <div style="flex:1;text-align:center;padding:9px 4px;background:var(--sky);color:var(--muted);font-size:11px;font-family:var(--font-mono)">③ Dates</div>
+        <div style="flex:1;text-align:center;padding:9px 4px;background:var(--sky);color:var(--muted);font-size:11px;font-family:var(--font-mono)">④ Review</div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Crop</div>
+        <select class="field-input" style="font-size:15px;padding:13px">
+          <option>🍈 Papaya — Red Lady</option>
+          <option>🌿 Okra</option>
+          <option>🌽 Sweet Corn</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Blueprint</div>
+        <select class="field-input" style="font-size:15px;padding:13px">
+          <option>Red Lady — Regenerative (v2, Active)</option>
+          <option>Red Lady — Conventional (v1, Active)</option>
+        </select>
+      </div>
+
+      <!-- Blueprint summary card -->
+      <div class="card" style="background:var(--sky);border:1.5px solid var(--shoot)">
+        <div class="card-header">
+          <span class="card-title" style="color:var(--leaf)">Blueprint Summary</span>
+          <span class="badge badge-ok">Active</span>
+        </div>
+        <div class="list-item" style="padding:6px 0">
+          <div class="list-dot dot-ok"></div>
+          <div class="list-main"><div class="list-sub">Duration: 150–180 days</div></div>
+        </div>
+        <div class="list-item" style="padding:6px 0">
+          <div class="list-dot dot-ok"></div>
+          <div class="list-main"><div class="list-sub">Yield: 15–22 kg/m²</div></div>
+        </div>
+        <div class="list-item" style="padding:6px 0">
+          <div class="list-dot dot-ok"></div>
+          <div class="list-main"><div class="list-sub">Activities: 24 scheduled</div></div>
+        </div>
+        <div class="list-item" style="padding:6px 0;border:none">
+          <div class="list-dot dot-info"></div>
+          <div class="list-main"><div class="list-sub">CWR: 4–8 mm/day by stage</div></div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Plots (tap to select)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;padding:4px 0">
+          <div style="padding:8px 14px;border-radius:20px;background:var(--soil);color:var(--cream);font-size:12px;font-family:var(--font-mono)">B.F2.1 ✓</div>
+          <div style="padding:8px 14px;border-radius:20px;background:var(--soil);color:var(--cream);font-size:12px;font-family:var(--font-mono)">B.F2.2 ✓</div>
+          <div style="padding:8px 14px;border-radius:20px;background:var(--sky);border:1.5px solid var(--border);color:var(--muted);font-size:12px;font-family:var(--font-mono)">B.F2.3</div>
+          <div style="padding:8px 14px;border-radius:20px;background:var(--sky);border:1.5px solid var(--border);color:var(--muted);font-size:12px;font-family:var(--font-mono)">B.F3.1</div>
+        </div>
+      </div>
+
+      <!-- Conflict warning -->
+      <div class="alert-banner" style="background:#FEF3E7;border-color:#FAD7A0">
+        <span class="icon">⚠️</span>
+        <span class="msg" style="color:var(--warn)">B.F2.3 has active Okra plan until 15 May — overlap detected</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field-group">
+          <div class="field-label">Start Date</div>
+          <input type="date" class="field-input" value="2026-04-10" style="font-size:13px">
+        </div>
+        <div class="field-group">
+          <div class="field-label">Target Harvest</div>
+          <input type="date" class="field-input" value="2026-09-10" style="font-size:13px">
+        </div>
+      </div>
+
+      <!-- Profitability estimate -->
+      <div class="card" style="background:var(--soil)">
+        <div class="card-header">
+          <span class="card-title" style="color:var(--straw)">Nominal Profitability</span>
+          <span class="badge" style="background:var(--earth);color:var(--straw)">Estimate</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center">
+          <div><div style="font-family:var(--font-mono);font-size:14px;color:var(--straw)">₱42,800</div><div style="font-size:10px;color:var(--clay)">Revenue</div></div>
+          <div><div style="font-family:var(--font-mono);font-size:14px;color:var(--clay)">₱18,200</div><div style="font-size:10px;color:var(--clay)">Inputs</div></div>
+          <div><div style="font-family:var(--font-mono);font-size:16px;color:#5DA838;font-weight:700">₱24,600</div><div style="font-size:10px;color:var(--clay)">Profit</div></div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="font-size:15px;padding:15px;margin-top:8px">
+        Next — Select Plots →
+      </button>
+
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item"><span class="nav-icon">⊞</span>Home</div>
+      <div class="nav-item"><span class="nav-icon">📋</span>Jobs</div>
+      <div class="nav-item active"><span class="nav-icon">🌱</span>Plans</div>
+      <div class="nav-item"><span class="nav-icon">💧</span>Water</div>
+      <div class="nav-item"><span class="nav-icon">⚙</span>More</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN 6 — WATER BALANCE / IRRIGATION (Terry)
+  ════════════════════════════════════════════ -->
+  <div id="screen-water" class="screen">
+    <div class="app-header">
+      <span class="logo">CROPMAN</span>
+      <span class="screen-title">Water Balance</span>
+      <span class="persona-tag">Terry · Farm Owner</span>
+    </div>
+    <div class="content scroll-content">
+
+      <div class="annotation">Water management (Domain 14). Shows deficit calculation, vigour input, irrigation job trigger. Stored in mm, displayed as both mm and L/m².</div>
+
+      <div class="field-group">
+        <div class="field-label">Crop Plan</div>
+        <select class="field-input" style="font-size:14px;padding:11px">
+          <option>Papaya Red Lady — B.F2.1 (Day 34)</option>
+          <option>Lakatan Banana — B.F1 (Day 87)</option>
+          <option>Ampalaya — M.F1.4 (Day 52)</option>
+        </select>
+      </div>
+
+      <!-- Water balance gauges -->
+      <div class="gauge-row">
+        <div class="gauge-box">
+          <div class="gauge-value" style="color:var(--info)">136</div>
+          <div class="gauge-unit">mm = L/m²</div>
+          <div class="gauge-label">CWR to date</div>
+        </div>
+        <div class="gauge-box">
+          <div class="gauge-value" style="color:var(--shoot)">108</div>
+          <div class="gauge-unit">mm effective</div>
+          <div class="gauge-label">Rainfall</div>
+        </div>
+        <div class="gauge-box">
+          <div class="gauge-value" style="color:var(--warn)">28</div>
+          <div class="gauge-unit">mm deficit</div>
+          <div class="gauge-label">⚠ Irrigate</div>
+        </div>
+      </div>
+
+      <!-- Deficit visual -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Deficit Breakdown</span>
+          <span class="badge badge-warn">28mm</span>
+        </div>
+        <div class="section-label" style="margin-top:0">CWR to date</div>
+        <div class="progress-track" style="height:10px;margin-bottom:8px">
+          <div class="progress-fill" style="width:100%;background:var(--info)"></div>
+        </div>
+        <div class="section-label">Effective rainfall (80% factor)</div>
+        <div class="progress-track" style="height:10px;margin-bottom:8px">
+          <div class="progress-fill" style="width:79%;background:var(--shoot)"></div>
+        </div>
+        <div class="section-label">Soil moisture buffer</div>
+        <div class="progress-track" style="height:10px;margin-bottom:4px">
+          <div class="progress-fill" style="width:0%;background:var(--clay)"></div>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px">No recent probe reading — buffer assumed zero</div>
+      </div>
+
+      <!-- Soil moisture -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Soil Moisture — B.F2.1</span>
+          <span class="badge badge-muted">Manual</span>
+        </div>
+        <div class="list-item">
+          <div class="list-dot dot-warn"></div>
+          <div class="list-main">
+            <div class="list-title">Last reading: 18.4% @ 20cm</div>
+            <div class="list-sub">3 days ago · Field capacity: 32%</div>
+          </div>
+        </div>
+        <button class="btn btn-secondary" style="margin-top:8px;margin-bottom:0;font-size:13px;padding:10px">
+          + Record Probe Reading
+        </button>
+      </div>
+
+      <!-- Crop vigour -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Crop Vigour</span>
+          <span class="badge badge-alert">Score: 2</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px">1 = Wilting/Stressed → 5 = Lush/Vigorous</div>
+        <div class="grade-row">
+          <div class="grade-btn g1" style="border-color:var(--alert);background:#FDECEA"><div class="grade-num" style="color:var(--alert)">1</div><div class="grade-lbl">Wilt</div></div>
+          <div class="grade-btn g1" style="background:#FEF3E7;border-color:var(--warn)"><div class="grade-num" style="color:var(--warn)">2</div><div class="grade-lbl">Stress</div></div>
+          <div class="grade-btn g3"><div class="grade-num">3</div><div class="grade-lbl">OK</div></div>
+          <div class="grade-btn g4"><div class="grade-num">4</div><div class="grade-lbl">Good</div></div>
+          <div class="grade-btn g5" style="border-color:var(--shoot)"><div class="grade-num" style="color:var(--shoot)">5</div><div class="grade-lbl">Lush</div></div>
+        </div>
+      </div>
+
+      <!-- Recommendation -->
+      <div class="card" style="background:var(--alert);color:white">
+        <div class="card-title" style="color:white;margin-bottom:8px">💧 Irrigation Recommended</div>
+        <div style="font-size:13px;margin-bottom:4px">Deficit: <strong>28mm</strong> (threshold: 20mm)</div>
+        <div style="font-size:13px;margin-bottom:4px">Vigour score 2 → <strong>URGENT priority</strong></div>
+        <div style="font-size:13px;margin-bottom:12px">
+          Plot area: 450m² → Apply <strong>12,600 L</strong> (28mm × 450m²)
+        </div>
+        <button class="btn" style="background:white;color:var(--alert);margin-bottom:0;font-size:13px;padding:12px">
+          Generate Irrigation Job
+        </button>
+      </div>
+
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-item"><span class="nav-icon">⊞</span>Home</div>
+      <div class="nav-item"><span class="nav-icon">📋</span>Jobs</div>
+      <div class="nav-item"><span class="nav-icon">🌱</span>Plans</div>
+      <div class="nav-item active"><span class="nav-icon">💧</span>Water</div>
+      <div class="nav-item"><span class="nav-icon">⚙</span>More</div>
+    </div>
+  </div>
+
+</div><!-- end phone-frame -->
+
+<!-- DESIGN NOTES -->
+<div style="max-width:480px;width:100%;margin-top:24px;padding:16px;background:var(--cream);border-radius:var(--r);box-shadow:var(--shadow)">
+  <div style="font-family:var(--font-mono);font-size:11px;color:var(--soil);margin-bottom:10px;letter-spacing:0.06em">DESIGN NOTES</div>
+  <div style="font-size:12px;color:var(--earth);line-height:1.6">
+    <p style="margin-bottom:6px"><strong>Palette:</strong> Soil/earth/leaf tones — agricultural context, not generic agritech blue. Colour carries semantic meaning: red=alert, amber=warn, green=ok, consistent across all screens.</p>
+    <p style="margin-bottom:6px"><strong>Typography:</strong> DM Sans (body) + Space Mono (codes, numbers, labels) — the monospace gives numeric data the precision it deserves.</p>
+    <p style="margin-bottom:6px"><strong>BoomBoom screen:</strong> Three steps, oversized number input, emoji-labelled grades, single CTA. No navigation complexity.</p>
+    <p style="margin-bottom:6px"><strong>Noemi screen:</strong> Dropdowns for everything, running total always visible, minimal free text.</p>
+    <p><strong>Requirements tracing:</strong> Each screen annotated with relevant R-codes from v1.0 spec.</p>
+  </div>
+</div>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('screen-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>
