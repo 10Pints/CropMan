@@ -1,8 +1,8 @@
 # CropMan — Requirements Specification
-**Version:** 0.5  
-**Date:** 2026-03-31  
+**Version:** 1.1  
+**Date:** 2026-04-05  
 **Author:** Terry (Project Owner)  
-**Status:** Draft — Under Active Elicitation  
+**Status:** Active — Post-baseline amendment  
 **Repository:** CropMan  
 **Document Path:** /docs/requirements/requirements-specification.md  
 
@@ -16,7 +16,9 @@
 | 0.2 | 2026-03-24 | Terry | RBAC, State Machine, Job Queue, Worker Management, Photo Evidence, OFW Persona, Scope Decisions S07–S08, User Personas UP01–UP04, Domain Entities DE18–DE21, Domains 11–13 |
 | 0.3 | 2026-03-31 | Terry | Formalisation pass: heading numbering corrected; R03.03/R07.01 duplication resolved; Status Summary updated; DE cross-references added; language tightened |
 | 0.4 | 2026-03-31 | Terry | All open questions OQ01–OQ10 resolved and closed as CD01–CD10 |
-| 0.5 | 2026-03-31 | Terry | Farm→Field→Plot hierarchy introduced: DE22 (Field) added; DE03 updated; DE04 updated; R01.02 updated; new R01.06 Field master data; Plot identifier convention updated to three-part hierarchical code in section 1.6; R01.03.02 updated; R13.02.02 filter updated to include field. DE23 (Crop Water Requirement) and DE24 (Soil Moisture Reading) added. Domain 14 (Water Management) added: R14.01 CWR schedule, R14.02 Rainfall effectiveness, R14.03 Soil moisture recording, R14.04 Irrigation scheduling. Advanced capabilities (IoT sensor feeds, weather forecast API integration) deferred to Phase 2 with architecture notes |
+| 0.5 | 2026-03-31 | Terry | Farm→Field→Plot hierarchy introduced: DE22 (Field) added; DE03 updated; DE05 (Plot) updated; R01.02 updated; new R01.06 Field master data; new R01.07 Field Security Risk Profile; Plot identifier convention updated to three-part hierarchical code in section 1.6; R01.03.02 updated; R13.02.02 filter updated to include field. DE24 (Crop Water Requirement) and DE25 (Soil Moisture Reading) added. Domain 14 (Water Management) added: R14.01–R14.04. Advanced capabilities (IoT sensor feeds, weather forecast API) deferred to Phase 2 with architecture notes. Quality grade scale corrected: 1 = highest (premium), 5 = lowest (reject) — R05.02.01 and CD04 updated |
+| 1.0 | 2026-04-01 | Terry | Baselined. All requirements agreed. No content change from v0.5. Status promoted from Draft to Baselined. Progressing to Analysis and Design. |
+| 1.1 | 2026-04-05 | Terry | Domain 15 — Worker Competency and Training added: DE26 (CompetencyType), DE27 (WorkerCompetencyRecord); R15.01–R15.04; Training Officer role added to R11.02; Job allocation competency check added to R13.03; CD14–CD16 closed |
 
 ---
 
@@ -215,6 +217,14 @@ The volume of water required per unit area per unit time to maintain a crop at i
 A timestamped measurement of volumetric soil moisture content at a specific Plot, recorded manually from a handheld probe in Phase 1. A reading contains: plot reference, depth of measurement, moisture percentage (%), timestamp, and recording user. Multiple readings per plot build a time-series used by the irrigation scheduling engine. The data model SHALL support automated sensor input in a future phase without structural change.  
 *Implemented by: R14.03.*
 
+### DE26 — CompetencyType
+A defined category of operational skill or qualification that a Farm Worker must hold before being allocated certain Job types. A CompetencyType has a name, description, and an expiry policy — some competencies are permanent once achieved, others require periodic renewal. Examples: Chemical Spraying, Tractor Operation, Harvest Handling, First Aid.  
+*Implemented by: R15.01.*
+
+### DE27 — WorkerCompetencyRecord
+A recorded assessment outcome confirming that a specific Farm Worker has achieved a specific CompetencyType. Contains: farm worker reference, competency type, pass/fail result, assessment date, certifying Training Officer, expiry date (if applicable), and notes. A worker may hold many competency records. Only active, non-expired competency records are considered valid for Job allocation checks.  
+*Implemented by: R15.02, R15.03.*
+
 ---
 
 ## Domain 1 — Master Data
@@ -377,7 +387,7 @@ R05.01.04 — Where a recorded yield falls outside expected ranges, the system S
 R05.01.05 — Expected yield ranges SHALL be derived from historical data where available and from published agronomic benchmarks initially.
 
 ### R05.02 — Quality Recording
-R05.02.01 — Each harvest event SHALL support a quality grade recording on a numerical scale of 1 to 5, where 1 is the lowest quality and 5 is the highest.  
+R05.02.01 — Each harvest event SHALL support a quality grade recording on a numerical scale of 1 to 5, where 1 is the highest quality (premium) and 5 is the lowest (reject/culls). This convention is consistent with standard DA and market grading practice.  
 R05.02.02 — Quality grade definitions — describing what each grade represents for a given crop — SHALL be configurable per crop type by authorised users.  
 R05.02.03 — Quality trends per plot and per Blueprint SHALL be reportable over time.
 
@@ -548,6 +558,7 @@ R11.01.07 — A User's effective permission set SHALL be calculable and displaya
 | Crop Sprayer | Records chemical applications | Record spray interventions, access treatment decision support |
 | Harvester | Records harvest events | Record harvest, record yield, record quality grade |
 | Data Entry Operator | General data entry | Record observations, weather, basic crop plan updates |
+| Training Officer | Certifies worker competency assessments | Record competency assessments, pass/fail workers, view competency records |
 | Field Monitor | Assisted entry on behalf of farmer | Data entry actions on assigned farmer's records |
 | Sales Recorder | Records sales transactions | Record sales, update market prices |
 | Read Only | View access only | View all permitted records, no create/edit/delete |
@@ -715,6 +726,7 @@ R13.02.06 — The Job Queue SHALL display the required Role for each Job to assi
 ### R13.03 — Job Allocation
 R13.03.01 — A Dispatcher SHALL be able to assign any Job in Generated state to a Farm Worker.  
 R13.03.02 — The system SHALL only display Farm Workers with the required Role as valid assignment options for a given Job.  
+R13.03.02a — Where a Job type has a required CompetencyType defined, the system SHALL only display Farm Workers who hold a current, valid WorkerCompetencyRecord for that competency. Workers with expired or absent competency records SHALL be excluded from the valid assignment list and SHALL NOT be assignable to that Job type.  
 R13.03.03 — A Job MAY be assigned to multiple Farm Workers for collaborative tasks.  
 R13.03.04 — Job assignment SHALL trigger a notification to the assigned worker via their configured notification method. Notification method SHALL be configurable per Farm Worker and SHALL support as minimum: in-app notification, SMS, and WhatsApp. A Farm Worker with no configured notification method SHALL receive in-app notification only.  
 R13.03.05 — A Dispatcher SHALL be able to reassign a Job from one worker to another at any time before Completion.
@@ -787,6 +799,41 @@ R14.04.07 — All irrigation scheduling calculations SHALL be traceable — the 
 
 ---
 
+## Domain 15 — Worker Competency and Training
+
+### Overview
+Certain farm operations — particularly chemical spraying, tractor operation, and other potentially hazardous activities — require that the allocated Farm Worker holds a verified competency before being assigned. This domain defines how competency types are managed, how assessments are recorded, and how the Job Queue enforces competency checks at allocation time. A designated Training Officer role is responsible for conducting and certifying assessments. This domain is distinct from system RBAC (Domain 11) — RBAC controls application access, competency controls field qualification.
+
+### R15.01 — Competency Type Management
+R15.01.01 — The system SHALL maintain a register of CompetencyTypes (DE26) defining the operational qualifications required for specific Job types.  
+R15.01.02 — A CompetencyType SHALL include: name, description, whether expiry applies, and renewal period in days where applicable.  
+R15.01.03 — CompetencyTypes SHALL be manageable by users with Training Officer or System Administrator role.  
+R15.01.04 — New CompetencyTypes SHALL be addable without system modification.  
+R15.01.05 — Phase 1 CompetencyTypes SHALL include as minimum: Chemical Spraying, Tractor Operation, Harvest Handling.  
+R15.01.06 — A Job type MAY have zero or one required CompetencyType. Where a required CompetencyType is defined, it SHALL be enforced at Job allocation time.
+
+### R15.02 — Worker Competency Assessment Recording
+R15.02.01 — The system SHALL support recording of WorkerCompetencyRecords (DE27) against Farm Workers.  
+R15.02.02 — A WorkerCompetencyRecord SHALL include: farm worker, competency type, assessment date, pass/fail result, certifying Training Officer, expiry date (where applicable), and optional notes.  
+R15.02.03 — Only users holding the Training Officer role SHALL be able to create or modify WorkerCompetencyRecords.  
+R15.02.04 — A Farm Worker MAY hold competency records for multiple CompetencyTypes.  
+R15.02.05 — A failed assessment SHALL be recorded permanently. A worker who fails may be reassessed — a new record is created for the subsequent attempt. Failed records are never deleted.  
+R15.02.06 — All WorkerCompetencyRecords SHALL be retained permanently for audit purposes.
+
+### R15.03 — Competency Validity and Expiry
+R15.03.01 — A WorkerCompetencyRecord is considered valid where: the result is Pass AND (expiry_date IS NULL OR expiry_date > current date).  
+R15.03.02 — Where a CompetencyType has expiry enabled, the system SHALL generate an alert to the Training Officer and the Farm Owner when a worker's competency is within 30 days of expiry.  
+R15.03.03 — The 30-day alert threshold SHALL be a configurable SystemConfig value.  
+R15.03.04 — An expired competency SHALL automatically become invalid for Job allocation purposes without requiring manual intervention.  
+R15.03.05 — The system SHALL display a competency summary per Farm Worker showing all held competencies, their status (Valid / Expired / Failed), and expiry dates where applicable.
+
+### R15.04 — Competency Reporting
+R15.04.01 — The system SHALL provide a competency coverage report showing, for each active CompetencyType, which Farm Workers are currently qualified.  
+R15.04.02 — The report SHALL highlight gaps — Job types that have no currently qualified workers available.  
+R15.04.03 — Competency records SHALL be visible to Dispatchers during Job allocation to inform deployment decisions.
+
+---
+
 ## Non-Functional Requirements
 
 ### NFR01 — Offline Capability
@@ -852,7 +899,7 @@ All open questions from elicitation sessions 1 and 2 are resolved and closed. Th
 | CD01 | Phase 1 is online-only. Offline capability deferred to Phase 2. Architecture must support Phase 2 offline sync without structural rework. | NFR01 |
 | CD02 | Phase 1 plot count approximately 20. Plot area recorded in square metres as a whole integer. Hectares derived for display. Plot sizes range from tens to thousands of m²; some may exceed 10,000 m². | R01.03.04, C03 |
 | CD03 | LRAP 2022 dataset remains the baseline. DA release status of a more recent dataset is unknown — to be reviewed when a newer dataset becomes available. | R09.01 |
-| CD04 | Quality grade scale is numerical 1–5 (1 = lowest, 5 = highest), configurable per crop type. | R05.02 |
+| CD04 | Quality grade scale is numerical 1–5 (1 = highest/premium, 5 = lowest/reject), configurable per crop type. Convention consistent with DA and market grading practice. | R05.02 |
 | CD05 | Resistance risk warning threshold is configurable per active ingredient — not a single system-wide value. | R09.02.05 |
 | CD06 | The designated agronomic advisor for Seed Blueprint review is a system configuration value. Any user with Moderator status may be assigned. Not hardcoded. | R02.04.03 |
 | CD07 | Job generation lead time is a configurable system-level value, defaulting to 7 days. | R13.01.01 |
@@ -862,6 +909,9 @@ All open questions from elicitation sessions 1 and 2 are resolved and closed. Th
 | CD11 | CWR displayed in both mm/day and L/m²/day. mm stored internally. | R14.01.03 |
 | CD12 | Soil moisture recording is manual probe entry in Phase 1. Data model designed for automated sensor feeds in Phase 2 without structural change. | R14.03.06 |
 | CD13 | 15-day weather forecast API integration deferred to Phase 2. Phase 1 uses recorded rainfall only. Scheduling engine designed to accept forecast data without architectural change. | R14.04.07 |
+| CD14 | Competency assessments recorded as simple pass/fail per competency type. No numeric scoring in Phase 1. | R15.02.02 |
+| CD15 | Competency expiry depends on competency type — some permanent, some require renewal. Renewal period configurable per CompetencyType. | R15.01.02, R15.03.01 |
+| CD16 | Competency certification is the responsibility of a designated Training Officer role. Neither Terry alone nor any Dispatcher can certify — a named Training Officer must do so. | R15.02.03, R11.02 |
 
 ---
 
@@ -883,21 +933,22 @@ All open questions from elicitation sessions 1 and 2 are resolved and closed. Th
 | Domain 12 — State Machine | R12.01.01–R12.05.03 | 16 | Draft |
 | Domain 13 — Job Queue and Workflow | R13.01.01–R13.06.07 | 32 | Draft |
 | Domain 14 — Water Management | R14.01.01–R14.04.07 | 22 | Draft |
+| Domain 15 — Worker Competency and Training | R15.01.01–R15.04.03 | 18 | Draft |
 | Non-Functional Requirements | NFR01–NFR10 | 10 | Draft |
 | Constraints | C01–C06 | 6 | Draft |
 
-**Total functional requirement statements:** ~250  
+**Total functional requirement statements:** ~270  
 **Total non-functional requirements:** 10  
 **Total constraints:** 6  
-**Total domain entities:** DE01–DE25  
+**Total domain entities:** DE01–DE27  
 **Total user personas:** UP01–UP04  
 **Total scope decisions:** S01–S08 (in scope-and-vision.md)  
-**Closed decisions:** CD01–CD13  
+**Closed decisions:** CD01–CD16  
 **Open questions:** None  
-**Status:** All Draft — Elicitation continuing  
-**Next review:** On commencement of elicitation session 4  
+**Status:** Active — Post-baseline amendment  
+**Next milestone:** Schema update — CompetencyType and WorkerCompetencyRecord tables  
 
 ---
 
-*End of Requirements Specification v0.5*  
-*Commit message: `docs: requirements v0.5 — Field hierarchy, identifier convention, Water Management domain (Domain 14)`*
+*End of Requirements Specification v1.1*  
+*Commit message: `docs: requirements v1.1 — Domain 15 Worker Competency and Training, DE26-DE27, Training Officer role, CD14-CD16`*
