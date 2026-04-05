@@ -1,0 +1,141 @@
+# ============================================================
+# CropMan — .gitignore
+# SQL Server + React Native/Expo + Node + Windows
+# ============================================================
+
+# ============================================================
+# SQL SERVER — never commit these
+# ============================================================
+*.bak
+*.bak.zip
+*.mdf
+*.ldf
+*.ndf
+*.suo
+*.sqlproj.user
+
+# SSMS temp files
+*.sql.bak
+*.dtsx.bak
+
+# ============================================================
+# SECRETS AND ENVIRONMENT — critical, never commit
+# ============================================================
+.env
+.env.local
+.env.development
+.env.staging
+.env.production
+.env.test
+*.env
+appsettings.Development.json
+appsettings.Production.json
+secrets.json
+connection-strings.json
+
+# ============================================================
+# NODE / NPM
+# ============================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+yarn.lock
+package-lock.json
+.npm
+.yarn/
+
+# ============================================================
+# REACT NATIVE / EXPO
+# ============================================================
+# Expo
+.expo/
+.expo-shared/
+dist/
+web-build/
+
+# Native builds
+android/
+ios/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# Metro bundler
+.metro-health-check*
+
+# ============================================================
+# BUILD OUTPUT
+# ============================================================
+build/
+out/
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# ============================================================
+# LOGS
+# ============================================================
+logs/
+*.log
+*.log.*
+npm-debug.log
+crash.log
+
+# ============================================================
+# WINDOWS
+# ============================================================
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ============================================================
+# VS CODE
+# ============================================================
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+# Keep settings.json but NOT secrets stored in it
+# Review before committing settings.json
+
+# ============================================================
+# VISUAL STUDIO / SSMS
+# ============================================================
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# ============================================================
+# MACOS (if any team members use Mac)
+# ============================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ============================================================
+# TESTING
+# ============================================================
+coverage/
+.nyc_output/
+TestResults/
+*.trx
+
+# ============================================================
+# TEMPORARY FILES
+# ============================================================
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
