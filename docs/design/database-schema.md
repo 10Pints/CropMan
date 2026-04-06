@@ -44,12 +44,12 @@ GO
 
 USE CropMan;
 GO
-/*
+
 -- ============================================================
 -- SCHEMAS
 -- ============================================================
- CREATE SCHEMA core;   -- Operational tables: Farm, Field, Plot, -- CropPlan, Job
- GO
+CREATE SCHEMA core;   -- Operational tables: Farm, Field, Plot, CropPlan, Job
+GO
 CREATE SCHEMA know;   -- Knowledge base: Blueprint, Agrochemical, Crop
 GO
 CREATE SCHEMA ref;    -- Reference data: State, Role, Action, SoilType
@@ -61,35 +61,34 @@ GO
 CREATE SCHEMA water;  -- Water management
 GO
 ```
-*/
 
 ---
 
--- ## 3. Standard Column Macro
--- 
--- The following columns appear on every entity table. They are shown here once and referenced as **[STANDARD AUDIT COLUMNS]** in individual table definitions.
--- 
--- ```sql
+## 3. Standard Column Macro
+
+The following columns appear on every entity table. They are shown here once and referenced as **[STANDARD AUDIT COLUMNS]** in individual table definitions.
+
+```sql
 -- [STANDARD AUDIT COLUMNS]
--- created_by      INT          NOT NULL,   -- FK → ref.User.user_id
--- created_at      DATETIME     NOT NULL DEFAULT GETUTCDATE(),
--- modified_by     INT          NOT NULL,   -- FK → ref.User.user_id
--- modified_at     DATETIME     NOT NULL DEFAULT GETUTCDATE(),
--- deleted_at      DATETIME     NULL        -- NULL = active record
--- ```
+created_by      INT          NOT NULL,   -- FK → ref.User.user_id
+created_at      DATETIME     NOT NULL DEFAULT GETUTCDATE(),
+modified_by     INT          NOT NULL,   -- FK → ref.User.user_id
+modified_at     DATETIME     NOT NULL DEFAULT GETUTCDATE(),
+deleted_at      DATETIME     NULL        -- NULL = active record
+```
 
 ---
 
--- ## 4. Schema: ref — Reference and Configuration
--- 
--- Reference tables are created first as they are referenced by FKs across all other schemas.
--- 
--- ```sql
+## 4. Schema: ref — Reference and Configuration
+
+Reference tables are created first as they are referenced by FKs across all other schemas.
+
+```sql
 -- ============================================================
 -- ref.User
 -- System user accounts
 -- ============================================================
-CREATE TABLE dbo.[User] (
+CREATE TABLE ref.[User] (
     user_id                 INT             NOT NULL IDENTITY(1,1),
     username                NVARCHAR(100)   NOT NULL,
     email                   NVARCHAR(200)   NOT NULL,
@@ -115,7 +114,7 @@ GO
 -- ref.Role
 -- System roles (SystemAdministrator, Harvester, etc.)
 -- ============================================================
-CREATE TABLE dbo.Role (
+CREATE TABLE ref.Role (
     role_id         INT             NOT NULL IDENTITY(1,1),
     role_code       VARCHAR(50)     NOT NULL,
     role_name_key   VARCHAR(100)    NOT NULL,   -- FK → cfg.LocalisedText.concept_key
@@ -135,7 +134,7 @@ GO
 -- ref.Action
 -- All system actions that can be permission-controlled
 -- ============================================================
-CREATE TABLE dbo.Action (
+CREATE TABLE ref.Action (
     action_id       INT             NOT NULL IDENTITY(1,1),
     action_code     VARCHAR(100)    NOT NULL,   -- e.g. 'CropPlan.Create'
     action_name_key VARCHAR(100)    NOT NULL,
@@ -156,7 +155,7 @@ GO
 -- ref.RoleAction
 -- Junction: which Actions are permitted for each Role
 -- ============================================================
-CREATE TABLE dbo.RoleAction (
+CREATE TABLE ref.RoleAction (
     role_action_id  INT     NOT NULL IDENTITY(1,1),
     role_id         INT     NOT NULL,
     action_id       INT     NOT NULL,
@@ -178,7 +177,7 @@ GO
 -- ref.UserRole
 -- Junction: User to Role assignments
 -- ============================================================
-CREATE TABLE dbo.UserRole (
+CREATE TABLE ref.UserRole (
     user_role_id    INT         NOT NULL IDENTITY(1,1),
     user_id         INT         NOT NULL,
     role_id         INT         NOT NULL,
@@ -203,7 +202,7 @@ GO
 -- ref.State
 -- All valid states for all state-machined objects
 -- ============================================================
-CREATE TABLE dbo.State (
+CREATE TABLE ref.State (
     state_id            INT             NOT NULL IDENTITY(1,1),
     object_type_code    VARCHAR(30)     NOT NULL,   -- Plot / CropPlan / Blueprint / Job
     state_code          VARCHAR(30)     NOT NULL,
@@ -225,7 +224,7 @@ GO
 -- ref.StateTransition
 -- Valid transitions between states with required role
 -- ============================================================
-CREATE TABLE dbo.StateTransition (
+CREATE TABLE ref.StateTransition (
     state_transition_id INT             NOT NULL IDENTITY(1,1),
     object_type_code    VARCHAR(30)     NOT NULL,
     from_state_id       INT             NOT NULL,
@@ -251,7 +250,7 @@ GO
 -- ref.SoilType
 -- Reference list of standard soil classifications
 -- ============================================================
-CREATE TABLE dbo.SoilType (
+CREATE TABLE ref.SoilType (
     soil_type_id        INT             NOT NULL IDENTITY(1,1),
     soil_type_code      VARCHAR(30)     NOT NULL,
     description_key     VARCHAR(100)    NOT NULL,
@@ -277,7 +276,7 @@ GO
 -- cfg.LocalisedText
 -- All user-facing text keyed by concept and language
 -- ============================================================
-CREATE TABLE dbo.LocalisedText (
+CREATE TABLE cfg.LocalisedText (
     localised_text_id   INT             NOT NULL IDENTITY(1,1),
     concept_key         VARCHAR(100)    NOT NULL,
     language_code       CHAR(10)        NOT NULL,
@@ -301,7 +300,7 @@ GO
 -- cfg.SystemConfig
 -- Key-value store for configurable system parameters
 -- ============================================================
-CREATE TABLE dbo.SystemConfig (
+CREATE TABLE cfg.SystemConfig (
     config_id           INT             NOT NULL IDENTITY(1,1),
     config_key          VARCHAR(100)    NOT NULL,
     config_value        NVARCHAR(500)   NOT NULL,
@@ -342,7 +341,7 @@ GO
 -- Immutable record of all data-modifying actions.
 -- INSERT ONLY. No UPDATE or DELETE permitted.
 -- ============================================================
-CREATE TABLE dbo.AuditLog (
+CREATE TABLE audit.AuditLog (
     audit_log_id        BIGINT          NOT NULL IDENTITY(1,1),
     user_id             INT             NOT NULL,
     role_ids            NVARCHAR(200)   NOT NULL,   -- JSON array of role_ids at time of action
@@ -369,7 +368,7 @@ GO
 -- Immutable record of every object state change.
 -- INSERT ONLY.
 -- ============================================================
-CREATE TABLE dbo.StateTransitionLog (
+CREATE TABLE audit.StateTransitionLog (
     state_transition_log_id BIGINT      NOT NULL IDENTITY(1,1),
     object_type_code        VARCHAR(30) NOT NULL,
     record_id               INT         NOT NULL,
@@ -403,7 +402,7 @@ GO
 -- ============================================================
 -- core.Farmer
 -- ============================================================
-CREATE TABLE dbo.Farmer (
+CREATE TABLE core.Farmer (
     farmer_id               INT             NOT NULL IDENTITY(1,1),
     user_id                 INT             NOT NULL,
     full_name               NVARCHAR(200)   NOT NULL,
@@ -426,7 +425,7 @@ GO
 -- ============================================================
 -- core.Farm
 -- ============================================================
-CREATE TABLE dbo.Farm (
+CREATE TABLE core.Farm (
     farm_id             INT             NOT NULL IDENTITY(1,1),
     farmer_id           INT             NOT NULL,
     farm_code           VARCHAR(10)     NOT NULL,
@@ -453,7 +452,7 @@ GO
 -- ============================================================
 -- core.Field
 -- ============================================================
-CREATE TABLE dbo.Field (
+CREATE TABLE core.Field (
     field_id                    INT             NOT NULL IDENTITY(1,1),
     farm_id                     INT             NOT NULL,
     field_code                  VARCHAR(10)     NOT NULL,
@@ -491,7 +490,7 @@ GO
 -- ============================================================
 -- core.FieldWaterSource
 -- ============================================================
-CREATE TABLE dbo.FieldWaterSource (
+CREATE TABLE core.FieldWaterSource (
     field_water_source_id   INT             NOT NULL IDENTITY(1,1),
     field_id                INT             NOT NULL,
     water_source_code       VARCHAR(20)     NOT NULL,
@@ -513,7 +512,7 @@ GO
 -- ============================================================
 -- core.FieldSecurityRisk
 -- ============================================================
-CREATE TABLE dbo.FieldSecurityRisk (
+CREATE TABLE core.FieldSecurityRisk (
     field_security_risk_id  INT             NOT NULL IDENTITY(1,1),
     field_id                INT             NOT NULL,
     risk_type_code          VARCHAR(30)     NOT NULL,
@@ -539,7 +538,7 @@ GO
 -- ============================================================
 -- core.FieldSecurityMitigation
 -- ============================================================
-CREATE TABLE dbo.FieldSecurityMitigation (
+CREATE TABLE core.FieldSecurityMitigation (
     field_security_mitigation_id    INT             NOT NULL IDENTITY(1,1),
     field_id                        INT             NOT NULL,
     mitigation_type_code            VARCHAR(30)     NOT NULL,
@@ -563,7 +562,7 @@ GO
 -- ============================================================
 -- core.Plot
 -- ============================================================
-CREATE TABLE dbo.Plot (
+CREATE TABLE core.Plot (
     plot_id                     INT             NOT NULL IDENTITY(1,1),
     field_id                    INT             NOT NULL,
     farm_id                     INT             NOT NULL,   -- Denormalised for query convenience
@@ -607,7 +606,7 @@ GO
 -- ============================================================
 -- core.PlotRiskFactor
 -- ============================================================
-CREATE TABLE dbo.PlotRiskFactor (
+CREATE TABLE core.PlotRiskFactor (
     plot_risk_factor_id     INT             NOT NULL IDENTITY(1,1),
     plot_id                 INT             NOT NULL,
     risk_type_code          VARCHAR(30)     NOT NULL,
@@ -636,7 +635,7 @@ GO
 -- ============================================================
 -- core.SoilAnalysis
 -- ============================================================
-CREATE TABLE dbo.SoilAnalysis (
+CREATE TABLE core.SoilAnalysis (
     soil_analysis_id    INT             NOT NULL IDENTITY(1,1),
     plot_id             INT             NOT NULL,
     analysis_date       DATE            NOT NULL,
@@ -663,7 +662,7 @@ GO
 -- ============================================================
 -- core.Crop
 -- ============================================================
-CREATE TABLE dbo.Crop (
+CREATE TABLE core.Crop (
     crop_id                 INT             NOT NULL IDENTITY(1,1),
     common_name_key         VARCHAR(100)    NOT NULL,
     scientific_name         NVARCHAR(200)   NULL,
@@ -686,7 +685,7 @@ GO
 -- ============================================================
 -- core.Equipment
 -- ============================================================
-CREATE TABLE dbo.Equipment (
+CREATE TABLE core.Equipment (
     equipment_id            INT             NOT NULL IDENTITY(1,1),
     farm_id                 INT             NOT NULL,
     equipment_name          NVARCHAR(200)   NOT NULL,
@@ -716,7 +715,7 @@ GO
 -- ============================================================
 -- know.Blueprint
 -- ============================================================
-CREATE TABLE dbo.Blueprint (
+CREATE TABLE know.Blueprint (
     blueprint_id                    INT             NOT NULL IDENTITY(1,1),
     crop_id                         INT             NOT NULL,
     blueprint_name                  NVARCHAR(200)   NOT NULL,
@@ -749,7 +748,7 @@ GO
 -- ============================================================
 -- know.BlueprintGrowthStage
 -- ============================================================
-CREATE TABLE dbo.BlueprintGrowthStage (
+CREATE TABLE know.BlueprintGrowthStage (
     growth_stage_id         INT             NOT NULL IDENTITY(1,1),
     blueprint_id            INT             NOT NULL,
     stage_code              VARCHAR(30)     NOT NULL,
@@ -777,7 +776,7 @@ GO
 -- know.BlueprintCWRSchedule
 -- Crop Water Requirement per growth stage
 -- ============================================================
-CREATE TABLE dbo.BlueprintCWRSchedule (
+CREATE TABLE know.BlueprintCWRSchedule (
     blueprint_cwr_id    INT             NOT NULL IDENTITY(1,1),
     blueprint_id        INT             NOT NULL,
     growth_stage_id     INT             NOT NULL,
@@ -802,7 +801,7 @@ GO
 -- ============================================================
 -- know.BlueprintActivity
 -- ============================================================
-CREATE TABLE dbo.BlueprintActivity (
+CREATE TABLE know.BlueprintActivity (
     blueprint_activity_id   INT             NOT NULL IDENTITY(1,1),
     blueprint_id            INT             NOT NULL,
     activity_type_code      VARCHAR(30)     NOT NULL,
@@ -831,7 +830,7 @@ GO
 -- ============================================================
 -- know.BlueprintInputSchedule
 -- ============================================================
-CREATE TABLE dbo.BlueprintInputSchedule (
+CREATE TABLE know.BlueprintInputSchedule (
     blueprint_input_id          INT             NOT NULL IDENTITY(1,1),
     blueprint_id                INT             NOT NULL,
     blueprint_activity_id       INT             NULL,
@@ -858,7 +857,7 @@ GO
 -- ============================================================
 -- know.BlueprintPestMonitorSchedule
 -- ============================================================
-CREATE TABLE dbo.BlueprintPestMonitorSchedule (
+CREATE TABLE know.BlueprintPestMonitorSchedule (
     blueprint_pest_monitor_id   INT             NOT NULL IDENTITY(1,1),
     blueprint_id                INT             NOT NULL,
     pest_or_disease_name_key    VARCHAR(100)    NOT NULL,
@@ -881,7 +880,7 @@ GO
 -- know.BlueprintModerator
 -- Junction: Blueprint to Moderator user assignments
 -- ============================================================
-CREATE TABLE dbo.BlueprintModerator (
+CREATE TABLE know.BlueprintModerator (
     blueprint_moderator_id  INT             NOT NULL IDENTITY(1,1),
     blueprint_id            INT             NOT NULL,
     user_id                 INT             NOT NULL,
@@ -911,7 +910,7 @@ GO
 -- ============================================================
 -- know.AgrochemicalIngredient
 -- ============================================================
-CREATE TABLE dbo.AgrochemicalIngredient (
+CREATE TABLE know.AgrochemicalIngredient (
     ingredient_id           INT             NOT NULL IDENTITY(1,1),
     ingredient_name         NVARCHAR(200)   NOT NULL,
     mode_of_action          NVARCHAR(200)   NULL,
@@ -936,7 +935,7 @@ GO
 -- ============================================================
 -- know.AgrochemicalBrand
 -- ============================================================
-CREATE TABLE dbo.AgrochemicalBrand (
+CREATE TABLE know.AgrochemicalBrand (
     brand_id            INT             NOT NULL IDENTITY(1,1),
     ingredient_id       INT             NOT NULL,
     brand_name          NVARCHAR(200)   NOT NULL,
@@ -958,7 +957,7 @@ GO
 -- ============================================================
 -- know.IngredientCropPestRegistration
 -- ============================================================
-CREATE TABLE dbo.IngredientCropPestRegistration (
+CREATE TABLE know.IngredientCropPestRegistration (
     registration_id         INT             NOT NULL IDENTITY(1,1),
     ingredient_id           INT             NOT NULL,
     crop_id                 INT             NOT NULL,
@@ -986,7 +985,7 @@ GO
 -- ============================================================
 -- know.InputPriceList
 -- ============================================================
-CREATE TABLE dbo.InputPriceList (
+CREATE TABLE know.InputPriceList (
     input_price_id      INT             NOT NULL IDENTITY(1,1),
     input_type_code     VARCHAR(30)     NOT NULL,
     input_name_key      VARCHAR(100)    NOT NULL,
@@ -1008,7 +1007,7 @@ GO
 -- ============================================================
 -- know.MarketPriceReference
 -- ============================================================
-CREATE TABLE dbo.MarketPriceReference (
+CREATE TABLE know.MarketPriceReference (
     market_price_id     INT             NOT NULL IDENTITY(1,1),
     crop_id             INT             NOT NULL,
     price_per_kg_php    DECIMAL(10,2)   NOT NULL,
@@ -1036,7 +1035,7 @@ GO
 -- ============================================================
 -- core.CropPlan
 -- ============================================================
-CREATE TABLE dbo.CropPlan (
+CREATE TABLE core.CropPlan (
     crop_plan_id                INT             NOT NULL IDENTITY(1,1),
     blueprint_id                INT             NOT NULL,
     farm_id                     INT             NOT NULL,
@@ -1069,7 +1068,7 @@ GO
 -- ============================================================
 -- core.PlotAllocation
 -- ============================================================
-CREATE TABLE dbo.PlotAllocation (
+CREATE TABLE core.PlotAllocation (
     plot_allocation_id  INT         NOT NULL IDENTITY(1,1),
     crop_plan_id        INT         NOT NULL,
     plot_id             INT         NOT NULL,
@@ -1095,7 +1094,7 @@ GO
 -- ============================================================
 -- core.CropPlanActivity
 -- ============================================================
-CREATE TABLE dbo.CropPlanActivity (
+CREATE TABLE core.CropPlanActivity (
     crop_plan_activity_id   INT             NOT NULL IDENTITY(1,1),
     crop_plan_id            INT             NOT NULL,
     plot_id                 INT             NULL,
@@ -1124,7 +1123,7 @@ GO
 -- ============================================================
 -- core.PestDiseaseObservation
 -- ============================================================
-CREATE TABLE dbo.PestDiseaseObservation (
+CREATE TABLE core.PestDiseaseObservation (
     observation_id                  INT             NOT NULL IDENTITY(1,1),
     crop_plan_id                    INT             NOT NULL,
     plot_id                         INT             NOT NULL,
@@ -1154,7 +1153,7 @@ GO
 -- ============================================================
 -- core.ChemicalApplication
 -- ============================================================
-CREATE TABLE dbo.ChemicalApplication (
+CREATE TABLE core.ChemicalApplication (
     chemical_application_id     INT             NOT NULL IDENTITY(1,1),
     crop_plan_activity_id       INT             NOT NULL,
     plot_id                     INT             NOT NULL,
@@ -1189,7 +1188,7 @@ GO
 -- ============================================================
 -- core.HarvestEvent
 -- ============================================================
-CREATE TABLE dbo.HarvestEvent (
+CREATE TABLE core.HarvestEvent (
     harvest_event_id        INT             NOT NULL IDENTITY(1,1),
     crop_plan_id            INT             NOT NULL,
     plot_id                 INT             NOT NULL,
@@ -1219,7 +1218,7 @@ GO
 -- ============================================================
 -- core.SalesTransaction
 -- ============================================================
-CREATE TABLE dbo.SalesTransaction (
+CREATE TABLE core.SalesTransaction (
     sales_transaction_id    INT             NOT NULL IDENTITY(1,1),
     crop_plan_id            INT             NOT NULL,
     transaction_date        DATE            NOT NULL,
@@ -1253,7 +1252,7 @@ GO
 -- ============================================================
 -- core.FarmWorker
 -- ============================================================
-CREATE TABLE dbo.FarmWorker (
+CREATE TABLE core.FarmWorker (
     farm_worker_id          INT             NOT NULL IDENTITY(1,1),
     user_id                 INT             NULL,       -- NULL = no system account
     farm_id                 INT             NOT NULL,
@@ -1281,7 +1280,7 @@ GO
 -- ============================================================
 -- core.FarmWorkerRole
 -- ============================================================
-CREATE TABLE dbo.FarmWorkerRole (
+CREATE TABLE core.FarmWorkerRole (
     farm_worker_role_id INT         NOT NULL IDENTITY(1,1),
     farm_worker_id      INT         NOT NULL,
     role_id             INT         NOT NULL,
@@ -1306,7 +1305,7 @@ GO
 -- ============================================================
 -- core.Job
 -- ============================================================
-CREATE TABLE dbo.Job (
+CREATE TABLE core.Job (
     job_id                  INT             NOT NULL IDENTITY(1,1),
     job_reference           VARCHAR(30)     NOT NULL,   -- e.g. JOB-2026-00001
     crop_plan_id            INT             NULL,
@@ -1365,7 +1364,7 @@ GO
 -- core.JobWorkerAssignment
 -- Supports multiple workers assigned to a single Job
 -- ============================================================
-CREATE TABLE dbo.JobWorkerAssignment (
+CREATE TABLE core.JobWorkerAssignment (
     job_worker_assignment_id    INT         NOT NULL IDENTITY(1,1),
     job_id                      INT         NOT NULL,
     farm_worker_id              INT         NOT NULL,
@@ -1390,7 +1389,7 @@ GO
 -- ============================================================
 -- core.JobEvidenceRecord
 -- ============================================================
-CREATE TABLE dbo.JobEvidenceRecord (
+CREATE TABLE core.JobEvidenceRecord (
     job_evidence_id         INT             NOT NULL IDENTITY(1,1),
     job_id                  INT             NOT NULL,
     stage_code              VARCHAR(10)     NOT NULL,   -- Before / During / After
@@ -1425,7 +1424,7 @@ GO
 -- ============================================================
 -- water.WeatherObservation
 -- ============================================================
-CREATE TABLE dbo.WeatherObservation (
+CREATE TABLE water.WeatherObservation (
     weather_observation_id  INT             NOT NULL IDENTITY(1,1),
     farm_id                 INT             NOT NULL,
     field_id                INT             NULL,   -- NULL = farm-level observation
@@ -1461,7 +1460,7 @@ GO
 -- ============================================================
 -- water.SoilMoistureReading
 -- ============================================================
-CREATE TABLE dbo.SoilMoistureReading (
+CREATE TABLE water.SoilMoistureReading (
     soil_moisture_reading_id    INT             NOT NULL IDENTITY(1,1),
     plot_id                     INT             NOT NULL,
     reading_timestamp           DATETIME        NOT NULL,
@@ -1493,7 +1492,7 @@ GO
 -- water.PlotWaterThreshold
 -- Field capacity and wilting point per Plot
 -- ============================================================
-CREATE TABLE dbo.PlotWaterThreshold (
+CREATE TABLE water.PlotWaterThreshold (
     plot_water_threshold_id INT             NOT NULL IDENTITY(1,1),
     plot_id                 INT             NOT NULL,
     field_capacity_pct      DECIMAL(5,2)    NULL,
@@ -1520,7 +1519,7 @@ GO
 -- water.IrrigationDeficitLog
 -- Calculated water balance snapshots per CropPlan per Plot
 -- ============================================================
-CREATE TABLE dbo.IrrigationDeficitLog (
+CREATE TABLE water.IrrigationDeficitLog (
     irrigation_deficit_log_id           INT             NOT NULL IDENTITY(1,1),
     crop_plan_id                        INT             NOT NULL,
     plot_id                             INT             NOT NULL,
